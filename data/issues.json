@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "description": "The three supported tenant issues. key_parameters are the deterministic numbers the assistant answers with; they come ONLY from this file (or Postgres), never from vectors or the LLM.",
+    "last_verified": "2026-06-21"
+  },
+  "issues": [
+    {
+      "id": "security_deposit",
+      "topic": "security_deposit",
+      "label": "Security deposits",
+      "statute_sections": ["CIV-1950.5"],
+      "key_parameters": {
+        "return_days": 21,
+        "deposit_cap_months": 1,
+        "small_landlord_cap_months": 2,
+        "itemized_statement_threshold_usd": 125,
+        "bad_faith_penalty_multiple": 2
+      }
+    },
+    {
+      "id": "habitability",
+      "topic": "habitability",
+      "label": "Repairs & habitability",
+      "statute_sections": [
+        "CIV-1941",
+        "CIV-1941.1",
+        "CIV-1942",
+        "CIV-1942.1",
+        "CIV-1942.4",
+        "CIV-1942.5"
+      ],
+      "key_parameters": {
+        "repair_deduct_cap_months": 1,
+        "repair_deduct_per_year": 2,
+        "reasonable_time_presumption_days": 30,
+        "rent_withholding_abatement_days": 35,
+        "retaliation_protection_days": 180
+      }
+    },
+    {
+      "id": "entry",
+      "topic": "entry",
+      "label": "Landlord entry & privacy",
+      "statute_sections": ["CIV-1954"],
+      "key_parameters": {
+        "entry_notice_hours": 24,
+        "mailed_notice_days": 6,
+        "sale_showing_written_notice_days": 120
+      }
+    }
+  ]
+}

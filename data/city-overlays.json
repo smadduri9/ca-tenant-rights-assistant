@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "description": "City-specific rules that sit ON TOP of statewide law for a given issue. Currently focused on local security-deposit interest requirements, which several Bay Area cities impose even though state law (CIV 1950.5) does not. Always shown as an additional local pointer, not a replacement for the statute. Verify the current rate and rules with the city program at the source_url.",
+    "last_verified": "2026-06-21"
+  },
+  "overlays": [
+    {
+      "jurisdiction_id": "san-francisco",
+      "issue_id": "security_deposit",
+      "rule_type": "deposit_interest",
+      "value": "San Francisco requires landlords to pay annual interest on security deposits held for at least one year. The rate is set each year by the SF Rent Board.",
+      "source_url": "https://www.sf.gov/information--security-deposit-interest",
+      "effective_date": null
+    },
+    {
+      "jurisdiction_id": "berkeley",
+      "issue_id": "security_deposit",
+      "rule_type": "deposit_interest",
+      "value": "Berkeley requires landlords to pay interest on security deposits. The Berkeley Rent Stabilization Board publishes the applicable rate annually.",
+      "source_url": "https://berkeleyca.gov/your-government/boards-commissions/rent-stabilization-board",
+      "effective_date": null
+    },
+    {
+      "jurisdiction_id": "east-palo-alto",
+      "issue_id": "security_deposit",
+      "rule_type": "deposit_interest",
+      "value": "East Palo Alto's Rent Stabilization Program requires landlords to pay annual interest on security deposits. Verify the current rate with the city's Rent Stabilization Program.",
+      "source_url": "https://www.cityofepa.org/rsp",
+      "effective_date": null
+    }
+  ]
+}

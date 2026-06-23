@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "description": "Where a tenant can report habitability problems (code enforcement) or get help. Phone numbers and URLs change; always verify before relying on them. The statewide ('CA') entry is the fallback for any location not listed.",
+    "last_verified": "2026-06-21"
+  },
+  "contacts": [
+    {
+      "jurisdiction_id": "CA",
+      "purpose": "code_enforcement",
+      "name": "Your city or county code enforcement / building department (statewide)",
+      "phone": null,
+      "url": "https://www.courts.ca.gov/selfhelp-eviction-housing.htm"
+    },
+    {
+      "jurisdiction_id": "CA",
+      "purpose": "legal_aid",
+      "name": "LawHelpCA (find free/low-cost legal aid)",
+      "phone": null,
+      "url": "https://www.lawhelpca.org/"
+    },
+    {
+      "jurisdiction_id": "san-francisco",
+      "purpose": "code_enforcement",
+      "name": "San Francisco Department of Building Inspection",
+      "phone": "311",
+      "url": "https://www.sf.gov/departments--department-building-inspection"
+    },
+    {
+      "jurisdiction_id": "oakland",
+      "purpose": "code_enforcement",
+      "name": "City of Oakland Code Enforcement Services",
+      "phone": null,
+      "url": "https://www.oaklandca.gov/services/report-a-code-violation"
+    },
+    {
+      "jurisdiction_id": "berkeley",
+      "purpose": "code_enforcement",
+      "name": "City of Berkeley Housing Code Enforcement",
+      "phone": null,
+      "url": "https://berkeleyca.gov/"
+    },
+    {
+      "jurisdiction_id": "san-jose",
+      "purpose": "code_enforcement",
+      "name": "San Jose Code Enforcement",
+      "phone": null,
+      "url": "https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/code-enforcement"
+    },
+    {
+      "jurisdiction_id": "richmond",
+      "purpose": "code_enforcement",
+      "name": "City of Richmond Code Enforcement",
+      "phone": null,
+      "url": "https://www.ci.richmond.ca.us/"
+    },
+    {
+      "jurisdiction_id": "east-palo-alto",
+      "purpose": "code_enforcement",
+      "name": "City of East Palo Alto Code Enforcement",
+      "phone": null,
+      "url": "https://www.cityofepa.org/"
+    },
+    {
+      "jurisdiction_id": "hayward",
+      "purpose": "code_enforcement",
+      "name": "City of Hayward Code Enforcement",
+      "phone": null,
+      "url": "https://www.hayward-ca.gov/"
+    },
+    {
+      "jurisdiction_id": "fremont",
+      "purpose": "code_enforcement",
+      "name": "City of Fremont Code Enforcement",
+      "phone": null,
+      "url": "https://www.fremont.gov/"
+    },
+    {
+      "jurisdiction_id": "alameda",
+      "purpose": "code_enforcement",
+      "name": "City of Alameda Code Enforcement",
+      "phone": null,
+      "url": "https://www.alamedaca.gov/"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "_meta": {
+    "description": "Fixed evaluation set mapping a tenant question to the issue and the statute section(s) that MUST be cited/retrieved. scripts/eval.ts asserts the agent classifies the issue and cites the expected statute. This is the accuracy credibility centerpiece and gates CI.",
+    "passThreshold": 0.9
+  },
+  "cases": [
+    {
+      "id": "deposit-return-days",
+      "message": "How long does my landlord have to return my security deposit in California?",
+      "expectedIssue": "security_deposit",
+      "expectedStatutes": ["CIV-1950.5"],
+      "expectedKeyParam": { "name": "return_days", "value": 21 }
+    },
+    {
+      "id": "deposit-cap",
+      "message": "What is the maximum security deposit a landlord can charge in California?",
+      "expectedIssue": "security_deposit",
+      "expectedStatutes": ["CIV-1950.5"],
+      "expectedKeyParam": { "name": "deposit_cap_months", "value": 1 }
+    },
+    {
+      "id": "deposit-sf-interest",
+      "message": "Does my landlord in San Francisco owe me interest on my security deposit?",
+      "expectedIssue": "security_deposit",
+      "expectedStatutes": ["CIV-1950.5"],
+      "expectedJurisdiction": "san-francisco",
+      "expectedOverlay": "deposit_interest"
+    },
+    {
+      "id": "entry-notice",
+      "message": "Can my landlord come into my apartment without telling me? How much notice do they need?",
+      "expectedIssue": "entry",
+      "expectedStatutes": ["CIV-1954"],
+      "expectedKeyParam": { "name": "entry_notice_hours", "value": 24 }
+    },
+    {
+      "id": "entry-business-hours",
+      "message": "My landlord wants to enter at 9pm to show the unit. Is that allowed?",
+      "expectedIssue": "entry",
+      "expectedStatutes": ["CIV-1954"]
+    },
+    {
+      "id": "habitability-standards",
+      "message": "There is no heat and the plumbing is broken in my rental. Is that legal?",
+      "expectedIssue": "habitability",
+      "expectedStatutes": ["CIV-1941.1"]
+    },
+    {
+      "id": "repair-and-deduct",
+      "message": "My landlord won't fix a serious problem. Can I fix it myself and take it out of the rent?",
+      "expectedIssue": "habitability",
+      "expectedStatutes": ["CIV-1942"],
+      "expectedKeyParam": { "name": "repair_deduct_cap_months", "value": 1 }
+    },
+    {
+      "id": "mold-repairs",
+      "message": "I have black mold and water leaking through the roof. What are my repair rights?",
+      "expectedIssue": "habitability",
+      "expectedStatutes": ["CIV-1941.1"]
+    },
+    {
+      "id": "retaliation",
+      "message": "I reported my landlord to the city and now they are raising my rent. Can they do that?",
+      "expectedIssue": "habitability",
+      "expectedStatutes": ["CIV-1942.5"]
+    },
+    {
+      "id": "deposit-oakland",
+      "message": "I moved out of my Oakland apartment 30 days ago and still have not gotten my deposit back.",
+      "expectedIssue": "security_deposit",
+      "expectedStatutes": ["CIV-1950.5"],
+      "expectedJurisdiction": "oakland"
+    }
+  ]
+}

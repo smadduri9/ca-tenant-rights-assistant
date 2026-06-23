@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "description": "Manifest of California Civil Code sections to (re-)ingest verbatim from the official Legislative Information site into the statutes table. Used by scripts/ingest-statutes.ts. Re-ingest cadence: review at least annually and after each legislative session (Jan 1 / Jul 1 effective dates).",
+    "law_code": "CIV"
+  },
+  "sections": [
+    { "section": "CIV-1941", "sectionNum": "1941.", "topic": "habitability", "title": "Lessor's duty to keep a dwelling fit for occupation", "effective_date": null, "last_verified": "2026-06-21" },
+    { "section": "CIV-1941.1", "sectionNum": "1941.1.", "topic": "habitability", "title": "Conditions that make a dwelling untenantable", "effective_date": "2026-01-01", "last_verified": "2026-06-21" },
+    { "section": "CIV-1942", "sectionNum": "1942.", "topic": "habitability", "title": "Tenant's repair-and-deduct remedy", "effective_date": "1980-01-01", "last_verified": "2026-06-21" },
+    { "section": "CIV-1942.1", "sectionNum": "1942.1.", "topic": "habitability", "title": "Waiver of habitability rights is void", "effective_date": null, "last_verified": "2026-06-21" },
+    { "section": "CIV-1942.4", "sectionNum": "1942.4.", "topic": "habitability", "title": "No rent collection on substandard, cited dwellings", "effective_date": "2004-01-01", "last_verified": "2026-06-21" },
+    { "section": "CIV-1942.5", "sectionNum": "1942.5.", "topic": "habitability", "title": "Retaliation against tenants prohibited", "effective_date": "2021-10-01", "last_verified": "2026-06-21" },
+    { "section": "CIV-1950.5", "sectionNum": "1950.5.", "topic": "security_deposit", "title": "Security deposits for residential rental property", "effective_date": "2026-01-01", "last_verified": "2026-06-21" },
+    { "section": "CIV-1954", "sectionNum": "1954.", "topic": "entry", "title": "Landlord entry into a dwelling unit", "effective_date": "2019-01-01", "last_verified": "2026-06-21" }
+  ]
+}

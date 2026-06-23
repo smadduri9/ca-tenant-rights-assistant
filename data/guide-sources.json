@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "description": "Official, free, plain-language self-help guides used as the RAG corpus for grounding wording (NOT for deciding what the law says). Sourced from the California Courts self-help center and the CA Dept. of Housing & Community Development. URLs may change; verify before re-ingesting. Downloaded PDFs are git-ignored under data/guide-pdfs/.",
+    "note": "These guides explain process in plain language. The authoritative rule always comes from the quoted statute + key parameters."
+  },
+  "documents": [
+    {
+      "guideName": "California Tenants: A Guide to Residential Tenants' and Landlords' Rights and Responsibilities (HCD)",
+      "topic": "habitability",
+      "url": "https://www.courts.ca.gov/documents/California-Tenants-Guide.pdf"
+    },
+    {
+      "guideName": "California Courts Self-Help: Security deposits",
+      "topic": "security_deposit",
+      "url": "https://selfhelp.courts.ca.gov/security-deposits"
+    },
+    {
+      "guideName": "California Courts Self-Help: Repairs and habitability",
+      "topic": "habitability",
+      "url": "https://selfhelp.courts.ca.gov/repairs-housing"
+    }
+  ]
+}

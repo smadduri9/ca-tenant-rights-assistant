@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "description": "Statewide fallback plus a curated set of Bay Area cities. Any location not listed here resolves to the statewide ('CA') rules.",
+    "last_verified": "2026-06-21"
+  },
+  "jurisdictions": [
+    { "id": "CA", "level": "state", "name": "California", "county": null },
+    { "id": "san-francisco", "level": "city", "name": "San Francisco", "county": "San Francisco" },
+    { "id": "oakland", "level": "city", "name": "Oakland", "county": "Alameda" },
+    { "id": "berkeley", "level": "city", "name": "Berkeley", "county": "Alameda" },
+    { "id": "san-jose", "level": "city", "name": "San Jose", "county": "Santa Clara" },
+    { "id": "richmond", "level": "city", "name": "Richmond", "county": "Contra Costa" },
+    { "id": "east-palo-alto", "level": "city", "name": "East Palo Alto", "county": "San Mateo" },
+    { "id": "hayward", "level": "city", "name": "Hayward", "county": "Alameda" },
+    { "id": "fremont", "level": "city", "name": "Fremont", "county": "Alameda" },
+    { "id": "alameda", "level": "city", "name": "Alameda", "county": "Alameda" }
+  ]
+}
