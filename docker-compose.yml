@@ -1,0 +1,37 @@
+# Local development services for the real-data mode of the California Tenant
+# Rights Assistant. These are OPTIONAL: with no DATABASE_URL / QDRANT_URL set,
+# the app runs fully offline against the bundled JSON data (statutes, issues,
+# jurisdictions, overlays, contacts).
+#
+#   docker compose up -d      # start Postgres + Qdrant
+#   docker compose down       # stop them (add -v to wipe volumes)
+services:
+  postgres:
+    image: postgres:16
+    container_name: tenant-rights-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tenant_rights
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tenant_rights"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: tenant-rights-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+volumes:
+  postgres-data:
+  qdrant-data:

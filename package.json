@@ -1,0 +1,60 @@
+{
+  "name": "ca-tenant-rights-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "California Tenant Rights Assistant (Bay Area v1): a free, multi-turn chatbot grounded in CA statutes for security deposits, habitability, and landlord entry, with ephemeral lease clause-vs-law analysis. Built on a deterministic, safety-first LangGraph spine.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx scripts/seed-domain.ts",
+    "ingest:statutes": "tsx scripts/ingest-statutes.ts",
+    "ingest:guides": "tsx scripts/ingest-guides.ts",
+    "eval": "tsx scripts/eval.ts"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
+  },
+  "dependencies": {
+    "@langchain/anthropic": "^0.3.0",
+    "@langchain/core": "^0.3.0",
+    "@langchain/langgraph": "^0.2.0",
+    "@langchain/openai": "^0.3.0",
+    "@qdrant/js-client-rest": "^1.18.0",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.0",
+    "@xenova/transformers": "^2.17.2",
+    "drizzle-orm": "^0.45.2",
+    "langchain": "^0.3.0",
+    "next": "^15.0.0",
+    "postgres": "^3.4.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^5.1.1",
+    "unpdf": "^1.6.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.9",
+    "jsdom": "^29.1.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.9"
+  }
+}
