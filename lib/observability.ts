@@ -3,6 +3,14 @@
  * \u2014 never raw user messages, lease text, or PII. Safe to ship to a log
  * aggregator.
  */
+/** Per-tool routing metadata for a turn. Names + latencies only -- no PII. */
+export interface ToolLog {
+  name: string;
+  loadMs: number;
+  execMs: number;
+  status: string;
+}
+
 export interface TurnLog {
   sessionId: string;
   issue: string | null;
@@ -12,6 +20,8 @@ export interface TurnLog {
   citationCount: number;
   ragScore: number | null;
   leaseClauseCount: number;
+  /** The tools the router selected and ran this turn (empty for most turns). */
+  tools?: ToolLog[];
   path: string[];
   latencyMs: number;
 }
@@ -40,6 +50,7 @@ export function logTurn(log: TurnLog): void {
     citationCount: log.citationCount,
     ragScore: log.ragScore,
     leaseClauseCount: log.leaseClauseCount,
+    tools: log.tools ?? [],
     path: log.path,
     latencyMs: log.latencyMs,
   };

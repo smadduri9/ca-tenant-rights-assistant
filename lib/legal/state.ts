@@ -2,6 +2,7 @@ import { Annotation } from "@langchain/langgraph";
 import { z } from "zod";
 import type { AuthorityResult } from "@/lib/legal/repository/types";
 import type { Intent } from "@/lib/legal/issues";
+import type { ToolTelemetry } from "@/lib/legal/tools/types";
 
 /** API request schema for a single chat turn. */
 export const ChatRequestSchema = z
@@ -103,6 +104,13 @@ export const AgentState = Annotation.Root({
   }),
   path: Annotation<string[]>({
     reducer: (prev, next) => prev.concat(next),
+    default: () => [],
+  }),
+  // Per-turn tool selection telemetry (replaced each turn, not accumulated).
+  // classifyTurn resets it so emergency/scope turns that skip the router never
+  // log a prior turn's tools.
+  toolTelemetry: Annotation<ToolTelemetry[]>({
+    reducer: (_prev, next) => next,
     default: () => [],
   }),
 });

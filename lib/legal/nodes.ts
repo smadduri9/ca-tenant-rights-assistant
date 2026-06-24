@@ -9,7 +9,6 @@ import {
 } from "@/lib/legal/issues";
 import { getModel, hasLLM, isLlmParsingEnabled } from "@/lib/legal/models";
 import { getRepository } from "@/lib/legal/repository";
-import { hasLease, matchClauses } from "@/lib/legal/lease-store";
 
 const DISCLAIMER_PHRASE = "legal information, not legal advice";
 
@@ -29,7 +28,7 @@ function sectionNumber(section: string): string {
 }
 
 /** Choose the most relevant statute to quote for the current sub-question. */
-function primaryStatute(state: AgentStateType): Statute {
+export function primaryStatute(state: AgentStateType): Statute {
   const a = state.authority!;
   const text = state.userMessage.toLowerCase();
   const find = (section: string) => a.statutes.find((s) => s.section === section);
@@ -244,7 +243,9 @@ export async function classifyTurn(state: AgentStateType): Promise<Partial<Agent
     }
   }
 
-  return { currentIssue: issueId, intent, jurisdiction, path: ["classifyTurn"] };
+  // Reset per-turn tool telemetry up front so a turn that short-circuits before
+  // the router (emergency/out-of-scope) never reports a prior turn's tools.
+  return { currentIssue: issueId, intent, jurisdiction, path: ["classifyTurn"], toolTelemetry: [] };
 }
 
 /** safetyGate routing: emergencies and out-of-scope short-circuit the graph. */
@@ -296,39 +297,6 @@ export async function lookupAuthority(state: AgentStateType): Promise<Partial<Ag
     return { intent: "out_of_scope", path: ["lookupAuthority"] };
   }
   return { authority, currentAsOf: authority.lastVerified, path: ["lookupAuthority"] };
-}
-
-/**
- * analyzeLease: when the user asks about their uploaded lease, find the clauses
- * most similar to the current issue's governing statute and surface the exact
- * clause text (so the UI can show what it reacted to) plus the governing
- * statute. Never renders a verdict; synthesize compares clause vs statute.
- */
-export async function analyzeLease(state: AgentStateType): Promise<Partial<AgentStateType>> {
-  if (state.intent !== "about_lease" || !state.authority || !hasLease(state.sessionId)) {
-    return {};
-  }
-  try {
-    const { embed } = await import("@/lib/embeddings");
-    const primary = primaryStatute(state);
-    const query = `${state.authority.issue.label} ${primary.title} ${primary.fullText.slice(0, 300)}`;
-    const queryVector = await embed(query);
-    const matches = matchClauses(state.sessionId, queryVector, 2);
-    const leaseContext = matches.map((m) => ({
-      clauseText: m.text,
-      issueId: state.authority!.issue.id,
-      statuteSection: primary.section,
-      similarity: m.similarity,
-    }));
-    return { leaseContext, path: ["analyzeLease"] };
-  } catch {
-    return { path: ["analyzeLease"] };
-  }
-}
-
-/** route after retrieveGuide: lease analysis only when relevant and available. */
-export function routeAfterGuide(state: AgentStateType): "analyzeLease" | "synthesize" {
-  return state.intent === "about_lease" && hasLease(state.sessionId) ? "analyzeLease" : "synthesize";
 }
 
 function contradictsKeyNumbers(text: string, state: AgentStateType): boolean {

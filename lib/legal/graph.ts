@@ -1,23 +1,26 @@
 import { StateGraph, START, END, MemorySaver } from "@langchain/langgraph";
 import { AgentState, type AgentStateType, type Citation, type LeaseMatch } from "@/lib/legal/state";
 import {
-  analyzeLease,
   citationGate,
   classifyTurn,
   emergencyResources,
   lookupAuthority,
-  routeAfterGuide,
   safetyRoute,
   scopeRefusal,
   synthesize,
 } from "@/lib/legal/nodes";
-import { retrieveGuideNode } from "@/lib/legal/rag";
+import { toolRouter } from "@/lib/legal/tools/router";
+import type { ToolTelemetry } from "@/lib/legal/tools/types";
 
 /**
  * Multi-turn tenant-rights agent.
  *
  *   classifyTurn -> safetyGate(decision) -> emergency | out_of_scope | in_scope
- *   in_scope: lookupAuthority -> retrieveGuide -> [analyzeLease] -> synthesize -> citationGate
+ *   in_scope: lookupAuthority -> toolRouter -> synthesize -> citationGate
+ *
+ * The deterministic spine (safety gate + authority lookup + grounded synthesis)
+ * is fixed; toolRouter is the single seam where optional, deterministically
+ * selected capabilities (guide RAG, lease analysis) run and lazy-load their deps.
  *
  * Compiled with a MemorySaver checkpointer keyed by sessionId so jurisdiction
  * and issue context persist across turns.
@@ -27,8 +30,7 @@ const workflow = new StateGraph(AgentState)
   .addNode("emergencyResources", emergencyResources)
   .addNode("scopeRefusal", scopeRefusal)
   .addNode("lookupAuthority", lookupAuthority)
-  .addNode("retrieveGuide", retrieveGuideNode)
-  .addNode("analyzeLease", analyzeLease)
+  .addNode("toolRouter", toolRouter)
   .addNode("synthesize", synthesize)
   .addNode("citationGate", citationGate)
   .addEdge(START, "classifyTurn")
@@ -39,12 +41,8 @@ const workflow = new StateGraph(AgentState)
   })
   .addEdge("emergencyResources", END)
   .addEdge("scopeRefusal", END)
-  .addEdge("lookupAuthority", "retrieveGuide")
-  .addConditionalEdges("retrieveGuide", routeAfterGuide, {
-    analyzeLease: "analyzeLease",
-    synthesize: "synthesize",
-  })
-  .addEdge("analyzeLease", "synthesize")
+  .addEdge("lookupAuthority", "toolRouter")
+  .addEdge("toolRouter", "synthesize")
   .addEdge("synthesize", "citationGate")
   .addEdge("citationGate", END);
 
@@ -59,6 +57,7 @@ export interface ChatResult {
   jurisdiction: string;
   leaseClauses: LeaseMatch[];
   path: string[];
+  tools: ToolTelemetry[];
 }
 
 /**
@@ -101,5 +100,6 @@ export async function runChat(input: {
     jurisdiction: final.jurisdiction,
     leaseClauses: final.leaseContext ?? [],
     path: (final.path ?? []).slice(priorPathLength),
+    tools: final.toolTelemetry ?? [],
   };
 }

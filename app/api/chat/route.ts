@@ -89,6 +89,7 @@ export async function POST(request: Request) {
       citationCount: result.citations.length,
       ragScore: null,
       leaseClauseCount: result.leaseClauses.length,
+      tools: result.tools.map((t) => ({ name: t.name, loadMs: t.loadMs, execMs: t.execMs, status: t.status })),
       path: result.path,
       latencyMs: Date.now() - startedAt,
     });

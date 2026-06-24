@@ -1,5 +1,7 @@
 import { pipeline, type FeatureExtractionPipeline } from "@xenova/transformers";
 
+export { cosineSimilarity } from "@/lib/vector";
+
 /**
  * In-process text embeddings via Transformers.js. The model runs locally with
  * no paid API and no network at inference time (weights are cached after first
@@ -41,19 +43,4 @@ export async function embedBatch(texts: string[]): Promise<number[][]> {
 export async function embeddingDimension(): Promise<number> {
   const sample = await embed("dimension probe");
   return sample.length;
-}
-
-/** Cosine similarity between two equal-length vectors (used for lease matching). */
-export function cosineSimilarity(a: number[], b: number[]): number {
-  if (a.length !== b.length || a.length === 0) return 0;
-  let dot = 0;
-  let normA = 0;
-  let normB = 0;
-  for (let i = 0; i < a.length; i += 1) {
-    dot += a[i] * b[i];
-    normA += a[i] * a[i];
-    normB += b[i] * b[i];
-  }
-  if (normA === 0 || normB === 0) return 0;
-  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
 }

@@ -1,4 +1,4 @@
-import { cosineSimilarity } from "@/lib/embeddings";
+import { cosineSimilarity } from "@/lib/vector";
 
 /**
  * Ephemeral, in-memory store for uploaded lease clauses. Lease text is held
